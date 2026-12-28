@@ -1,174 +1,531 @@
-body, html {
-  cursor: url("cursors/default.png"), auto;
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+
+:root {
+  --bg: #fffaf5;
+  --fg: #2f2f2f;
+  --muted: #6b6b6b;
+  --card: #ffffff;
+  --border: #e4ddd6;
+  --accent: #f29d39;
+  --rim: #ff9a00;
+  --wood: #f9ecd7;
+  --wood-seam: #f3e2c5;
+  --court-line: #e6c492;
+  --focus: #b35c00;
+  --font-display: "Oswald", "Roboto", sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --fg: #ececec;
+    --muted: #a5a5a5;
+    --card: #212327;
+    --border: #383b41;
+    --wood: #26201b;
+    --wood-seam: #201b16;
+    --court-line: #6e5a43;
+    --focus: #f29d39;
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+html {
   height: 100%;
+  cursor: url("cursors/default.png"), auto;
+}
+body {
+  min-height: 100%;
   margin: 0;
   font-family: "Roboto", sans-serif;
-  color: #2f2f2f;
-  background-color: #fffaf5;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+}
+h1, h2, h3, .card::before {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 a {
   color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 a:hover {
-  color: #f29d39;
-  text-decoration: inherit;
-  cursor: url("cursors/link.png"), auto;
+  text-decoration-thickness: 0.6em;
+  text-underline-offset: -0.3em;
+  text-decoration-skip-ink: none;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
 }
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+a:hover, button {
+  cursor: url("cursors/link.png"), pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The thumb color only applies once the scrollbar itself is styled. */
 ::-webkit-scrollbar {
-  border-radius: 1rem; 
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #f29d39;
+  background: var(--accent);
   border-radius: 1rem;
 }
-ul {
-  padding-left: 10px;
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--accent) transparent;
+  }
 }
-li {
-  list-style: none;
-  padding-left: 30px;
-  background-image: url("images/ball.png");
-  background-repeat: no-repeat;
-  background-position: left top;
-  background-size: 20px;
-}
-#bg-1, #bg-2, #bg-3, #bg-4 {
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  padding-bottom: 50px;
-}
-#bg-1 h2, #bg-2 h2, #bg-3 h2, #bg-4 h2 {
-  padding: 25px 0 15px 0;
-  text-align: center;
-}
-.col-3 {
-  padding: 0;
-}
+
+/* ==========================================================================
+   Game: court and heading
+   ========================================================================== */
+
 #game {
-  min-height: 100%;
+  /* Keeps the court markings above this background. */
+  position: relative;
+  z-index: 0;
+  /* Darker than the page's muted text so it stays readable on wood. */
+  --muted: color-mix(in srgb, var(--fg) 85%, var(--wood));
+  background: repeating-linear-gradient(90deg, var(--wood) 0 78px, var(--wood-seam) 78px 80px);
+  border-bottom: 4px solid var(--court-line);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
 }
-#bboard {
-  margin-bottom: 15vw;
-}
-#bboard img {
-  width: 100%;
-}
-.hoop {
-  position: absolute;
-  top: 69%;
-  bottom: 0;
-  left: 30%;
-  right: 0;
-  width: 39%;
+h1 {
+  margin: 9vw 0 0;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.6em;
+  /* Balances the trailing letter space so the name stays centered. */
+  padding-left: 0.6em;
+  color: color-mix(in srgb, var(--fg) 75%, var(--bg));
 }
 #instr {
-  width:100%;
-  color:#1a1b1e60;
-  margin-bottom: 5vh;
+  margin: 1rem 0 1.5rem;
+  padding: 0 16px;
+  text-align: center;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+#instr .touch {
+  display: none;
+}
+kbd {
+  text-transform: none;
+  font-family: inherit;
+  display: inline-block;
+  min-width: 2em;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  padding: 0 0.4em;
+  font-size: 1.1em;
+  color: var(--fg);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--muted);
+}
+
+/* ==========================================================================
+   Game: backboards and hoops
+   ========================================================================== */
+
+#bboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.backboard {
+  position: relative;
+  align-self: start;
+}
+.backboard svg {
+  display: block;
+  width: 100%;
+}
+.backboard text {
+  fill: var(--fg);
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-anchor: middle;
+}
+.backboard .hoop {
+  position: absolute;
+  z-index: 2;
+  top: 69%;
+  left: 30%;
+  width: 39%;
+}
+.panel {
+  fill: var(--card);
+  stroke: var(--rim);
+  stroke-width: 10;
+}
+.target {
+  stroke-width: 8;
+}
+.mesh, .rim {
+  fill: none;
+}
+.mesh {
+  stroke: #9fc5e8;
+  stroke-width: 8;
+}
+.rim {
+  stroke: var(--rim);
+  stroke-width: 7;
+}
+.ripple .net {
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: ripple 0.22s ease-out;
+}
+@keyframes ripple {
+  35% { transform: scale(0.95, 1.1); }
+  70% { transform: scale(1.02, 0.97); }
+}
+
+/* ==========================================================================
+   Game: ball
+   ========================================================================== */
+
+/* The ball is out of flow, so this reserves its height (60% of a 25% lane). */
+#control {
+  position: relative;
+  height: 15vw;
+  /* Rests the ball near the bottom of the first screen. */
+  margin-top: auto;
+  margin-bottom: 4vh;
+}
+/* The top of the free-throw circle. */
+#control::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -4vh;
+  left: 35%;
+  width: 30%;
+  height: calc(20% + 4vh);
+  border: 4px solid var(--court-line);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
 }
 #ball {
-  display: block;
-  margin: 0 auto;
-  width: 60%;
+  --lane: 0;
+  position: absolute;
+  top: 0;
+  left: calc(var(--lane) * 25% + 12.5%);
+  width: 15%;
+  transform: translateX(-50%);
+}
+#ball img {
+  width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #ball {
+    transition: left 0.15s ease-out;
+  }
+  /* Hints that the ball is interactive until someone uses it. */
+  #ball:not(.used) img {
+    animation: idle 1.2s ease-in-out 1s 4;
+  }
+}
+@keyframes idle {
+  50% { transform: translateY(-12%); }
+}
+
+/* ==========================================================================
+   Game: touch and small screens
+   ========================================================================== */
+
+@media (pointer: coarse) {
+  #instr .keys {
+    display: none;
+  }
+  #instr .touch {
+    display: inline;
+  }
 }
 @media (max-width: 991.98px) {
   #game {
     min-height: auto;
   }
-  #bboard {
-    margin-bottom: 5vw;
-  }
   #instr {
-    display: none;
+    font-size: 0.8rem;
   }
-  #control {
-    display: none;
-  }
-}.text-blob {
-  padding: 15px;
 }
-#contact a {
-  outline: none;
-  font-size: 50px;
-  margin: 0 2%;
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+
+section {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 16px 50px;
 }
-i {
-  vertical-align: bottom;
+/* A half-court line and center circle between sections. */
+section + section::before {
+  content: "";
+  display: block;
+  height: 40px;
+  border-top: 2px solid var(--border);
+  background: radial-gradient(circle at 50% 0, transparent 35px, var(--border) 36px 38px, transparent 39px);
 }
-.container-x {
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: column;
-  overflow-x: auto;
-  gap: 12px;
-}
-.xp {
-  height: 418px;
-}
-.card {
-  flex: 1;
-  width: 360px;
-  border-radius: 1rem;
-}
-.card a {
-  text-decoration: underline;
-  text-decoration-color: #f29d39;
-  text-decoration-thickness: 1px;
-  text-decoration-skip-ink: none;
-}
-#bg-2 img {
-  border-top-left-radius: 50%;
-  object-fit: contain;
-  padding: 10px;
-}
-.col-8 {
-  font-size: 20px;
-  line-height: 15px;
-  padding-top: 5px;
+h2 {
   margin: 0;
-}
-.details {
-  font-size: 14px;
-  line-height: 20px;
-}
-.projects {
-  height: 350px;
-}
-.item {
-  position: relative;
-  width: 660px;
-  height: 100%;
+  padding: 25px 0 15px;
   text-align: center;
 }
-.item:hover .infobox {
-	opacity: 0.95;
+h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin: 6px auto 0;
+  border-radius: 2px;
+  background: var(--accent);
 }
-.item img {
-  width: 100%;
-  height: 100%;
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+
+.about {
+  text-align: center;
+}
+.about p {
+  line-height: 2;
+  /* The negative top margin offsets the extra line height. */
+  margin: -8px 0 28px;
+}
+#contact {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+#contact a {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+#contact a:hover {
+  color: #1a1b1e;
+  background: var(--accent);
+}
+#contact svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+/* ==========================================================================
+   Experience
+   ========================================================================== */
+
+/* Less than other sections to offset the scrollbar gap under the cards. */
+#experience {
+  padding-bottom: 42px;
+}
+.arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.arrows button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+}
+.arrows button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.cards {
+  --card-gap: 12px;
+  /* Far enough in that the widest year, centered on the dot, isn't clipped. */
+  --dot-x: 44px;
+  display: flex;
+  gap: var(--card-gap);
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+}
+.card {
+  position: relative;
+  margin-top: 40px;
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 1rem;
 }
-.infobox {
+@media (min-width: 600px) {
+  .card {
+    flex-basis: calc((100% - var(--card-gap)) / 2);
+  }
+}
+@media (min-width: 900px) {
+  .card {
+    flex-basis: calc((100% - 2 * var(--card-gap)) / 3);
+  }
+}
+/* The timeline year. */
+.card::before {
+  content: attr(data-year);
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: -40px;
+  left: var(--dot-x);
+  translate: -50%;
+  white-space: nowrap;
+  font-weight: 700;
+}
+/* The timeline: a line across the gap to the next card, with a dot per entry. */
+.card::after {
+  content: "";
+  position: absolute;
+  top: -17px;
   left: 0;
+  /* Spans the gap plus the card's 1px border. */
+  right: calc(-1px - var(--card-gap));
+  height: 12px;
+  background:
+    radial-gradient(circle 6px at var(--dot-x) 50%, var(--accent) 98%, transparent),
+    linear-gradient(var(--accent), var(--accent)) center / 100% 2px no-repeat;
+}
+.card:last-child::after {
   right: 0;
-  height: 100%;
-  opacity: 0;
-  transition: .3s ease;
-  background-color: #fffaf5;
+}
+.card header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.card header img {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  padding: 6px;
+  border-radius: 16px;
+  background: #fff;
+}
+.card h3 {
+  margin: 0;
+}
+.card header p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+.card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card li {
+  padding-left: 30px;
+  background: url("images/ball.png") no-repeat left 2px / 20px;
+}
+
+/* ==========================================================================
+   Projects
+   ========================================================================== */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+figure {
+  margin: 0;
+}
+figure img {
+  width: 100%;
+  border: 1px solid var(--border);
   border-radius: 1rem;
 }
-.text {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  -webkit-transform: translate(-50%, -50%);
+figcaption {
+  margin-top: 8px;
 }
-#skills {
-  display: inline-block;
-  text-align: left;
+
+/* ==========================================================================
+   Skills
+   ========================================================================== */
+
+.skills {
+  display: grid;
+  grid-template-columns: max-content minmax(0, max-content);
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 0;
+}
+.skills dt {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: right;
+}
+.skills dd {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Back to top
+   ========================================================================== */
+
+#top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 52px;
+  filter: drop-shadow(0 2px 6px #0006);
 }

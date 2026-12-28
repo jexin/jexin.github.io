@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+
+    <!-- Search and social previews -->
+    <title>Jenny Xin</title>
+    <meta name="description" content="if you know me, please keep scrolling">
+    <link rel="canonical" href="https://www.jennyxin.com">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.jennyxin.com">
+    <meta property="og:title" content="Jenny Xin">
+    <meta property="og:description" content="if you know me, please keep scrolling">
+    <meta property="og:image" content="https://www.jennyxin.com/images/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -18,6 +34,16 @@
         ]
       }
     </script>
+
+    <!-- Icons, styles, and scripts -->
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3X8F5HH4LL"></script>
     <script>
@@ -26,238 +52,255 @@
       gtag('js', new Date());
       gtag('config', 'G-3X8F5HH4LL');
     </script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.3/css/bootstrap.min.css" integrity="sha384-Zug+QiDoJOrZ5t4lssLdxGhVrurbmBWopoEl+M6BdEfwnCJZtKxi1KgxUyJq13dy" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css" integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt" crossorigin="anonymous">
-    <link rel="stylesheet" type="text/css" href="index.css">
-    <link rel="icon" href="favicon.ico"> 
-    <link rel="apple-touch-icon" href="images/icon.ico">
-    <link rel="canonical" href="https://www.jennyxin.com">
-    <title>Jenny Xin</title>
-    <meta name="description" content="if you know me, please keep scrolling">
   </head>
-  <body onload="docReady()">
+  <body>
+    <svg class="visually-hidden" aria-hidden="true">
+      <symbol id="board" viewBox="0 0 558 411">
+        <rect class="panel" x="57" y="41" width="440" height="315" rx="50"/>
+        <rect class="panel target" x="193" y="171" width="169" height="126" rx="20"/>
+      </symbol>
+      <symbol id="mesh" viewBox="0 0 215 195">
+        <path class="mesh" d="M27 16L61 175M85 16L95 175M133 16L124 175M188 16L157 175M33 62H184M43 106H175M54 149H164"/>
+      </symbol>
+      <symbol id="rim" viewBox="0 0 215 195">
+        <path class="rim" d="M20 14H197"/>
+      </symbol>
+    </svg>
+
     <div id="game">
-      <div class="container-fluid">
-        <div id="bboard" class="row">
-					<div class="col-3">
-            <img id="about" src="images/backb-1.png" alt="Basketball backboard 1 - About section">
-					  <span class="hoop"><img src="images/hoop.png" alt="Basketball hoop"></span>
-					</div>
-					<div class="col-3">
-            <img id="experience" src="images/backb-2.png" alt="Basketball backboard 2 - Experience section">
-            <span class="hoop"><img src="images/hoop.png" alt="Basketball hoop"></span>
-					</div>
-					<div class="col-3">
-            <img id="projects" src="images/backb-3.png" alt="Basketball backboard 3 - Projects section">
-            <span class="hoop"><img src="images/hoop.png" alt="Basketball hoop"></span>
-					</div>
-					<div class="col-3">
-            <img id="skills" src="images/backb-4.png" alt="Basketball backboard 4 - Skills section">
-					  <span class="hoop"><img src="images/hoop.png" alt="Basketball hoop"></span>
-					</div>
-				</div>
-				<div class="row text-center">
-					<div id="instr">
-						<h4>Use <i class="far fa-caret-square-left"></i> and <i class="far fa-caret-square-right"></i> to move. Press enter to shoot.</h4>
-					</div>
-				</div>
-				<div id="control" class="row">
-					<div class="col-3">
-						<img id="ball" src="images/ball.png" style="position:relative;left:0px;" alt="Basketball used in game">
-					</div>
-					<div class="col-3"></div>
-					<div class="col-3"></div>
-					<div class="col-3"></div>
-        </div>
+      <nav id="bboard" aria-label="Sections">
+        <button type="button" class="backboard" data-target="about" aria-label="About">
+          <svg viewBox="0 0 558 411" aria-hidden="true">
+            <use href="#board"/>
+            <text x="279" y="130">About</text>
+          </svg>
+          <svg class="hoop" viewBox="0 0 215 195" aria-hidden="true"><use class="net" href="#mesh"/><use href="#rim"/></svg>
+        </button>
+        <button type="button" class="backboard" data-target="experience" aria-label="Experience">
+          <svg viewBox="0 0 558 411" aria-hidden="true">
+            <use href="#board"/>
+            <text x="279" y="130">Experience</text>
+          </svg>
+          <svg class="hoop" viewBox="0 0 215 195" aria-hidden="true"><use class="net" href="#mesh"/><use href="#rim"/></svg>
+        </button>
+        <button type="button" class="backboard" data-target="projects" aria-label="Projects">
+          <svg viewBox="0 0 558 411" aria-hidden="true">
+            <use href="#board"/>
+            <text x="279" y="130">Projects</text>
+          </svg>
+          <svg class="hoop" viewBox="0 0 215 195" aria-hidden="true"><use class="net" href="#mesh"/><use href="#rim"/></svg>
+        </button>
+        <button type="button" class="backboard" data-target="skills" aria-label="Skills">
+          <svg viewBox="0 0 558 411" aria-hidden="true">
+            <use href="#board"/>
+            <text x="279" y="130">Skills</text>
+          </svg>
+          <svg class="hoop" viewBox="0 0 215 195" aria-hidden="true"><use class="net" href="#mesh"/><use href="#rim"/></svg>
+        </button>
+      </nav>
+      <h1>Jenny Xin</h1>
+      <p id="instr">
+        <span class="keys">Click a hoop, or use <kbd>←</kbd> <kbd>→</kbd> and <kbd id="enter-key">enter</kbd> to shoot.</span>
+        <span class="touch">Tap a hoop to shoot.</span>
+      </p>
+      <div id="control">
+        <button type="button" id="ball" aria-label="Shoot the basketball">
+          <img src="images/ball.png" width="256" height="256" alt="">
+        </button>
       </div>
     </div>
-    <div id="bg-1">
-      <h2>About</h2>
-      <div class="container text-blob text-center">
-        <p>👋 I'm Jenny!</p>
-        <p>software engineer at Affirm <br>building honest financial products that improve lives</p>
-        <p>San Francisco-based</p>
-        <p>sports fanatic</p>
-        <p>pop culture connoisseur</p>
-        <div id="contact">
-          <a href="mailto:jennyxin28@gmail.com" title="Send email to Jenny Xin" aria-label="Email Jenny Xin"><i class="fas fa-envelope-square"></i></a>
-          <a href="https://www.linkedin.com/in/jennyxin28" target="_blank" rel="noopener noreferrer" title="Visit Jenny Xin's LinkedIn profile" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
-          <a href="https://github.com/jexin" target="_blank" rel="noopener noreferrer" title="Visit Jenny Xin's GitHub profile" aria-label="GitHub profile"><i class="fab fa-github-square"></i></a>
-				</div>
-			</div>
-		</div>
-		<div id="bg-2">
-      <h2>Experience</h2>
-			<div class="container">
-        <div class="container-x xp">
-          <div class="card">
-            <div class="row no-gutters">
-              <img class="card-img-top col-4" src="images/affirm.jpeg" alt="Affirm company logo">
-              <h5 class="col-8"><br><strong>Affirm</strong><br><br><span class="details">Software Engineer<br>May 2022 - Present<br>San Francisco, CA/Remote</span></h5>
-            </div>
-            <div class="card-body">
-              <ul class="card-text">
-                <li>Building a platform to support the next generation of financial products for millions of users around the world</li>
-              </ul>
-            </div>
-          </div>
-          <div class="card">
-            <div class="row no-gutters">
-              <img class="card-img-top col-4" src="images/affirm.jpeg" alt="Affirm company logo">
-              <h5 class="col-8"><br><strong>Affirm</strong><br><br><span class="details">Software Engineer Intern<br>September 2021 - December 2021<br>San Francisco, CA/Remote</span></h5>
-            </div>
-            <div class="card-body">
-              <ul class="card-text">
-                <li>Automated the delivery of 1099-INT forms to savings account users</li>
-                <li>Worked with external bank partner to implement <b>Python</b> REST APIs and process webhook events</li>
-                <li>Redesigned the tax document workflow, including a new <b>batch job</b> for processing user communications</li>
-              </ul>
-            </div>
-          </div>
-          <div class="card">
-            <div class="row no-gutters">
-              <img class="card-img-top col-4" src="images/asana.jpeg" alt="Asana company logo">
-              <h5 class="col-8"><br><strong>Asana</strong><br><br><span class="details">Software Engineer Intern<br>June 2021 - September 2021<br>San Francisco, CA/Remote</span></h5>
-            </div>
-            <div class="card-body">
-              <ul class="card-text">
-                <li>Launched the achievements widget to display a user's task statistics on the homepage</li>
-                <li>Implemented design color tokens using <b>Typescript</b> with <b>React</b> to accomodate light and dark mode</li>
-                <li>Created and tested new server variables in <b>Scala</b></li>
-              </ul>
-            </div>
-          </div>
-          <div class="card">
-            <div class="row no-gutters">
-              <img class="card-img-top col-4" src="images/droplet.jpeg" alt="Droplet company logo">
-              <h5 class="col-8"><br><strong>Droplet</strong><br><br><span class="details">Software Development Intern<br>July 2020 - October 2020<br>Remote</span></h5>
-            </div>
-            <div class="card-body">
-              <ul class="card-text">
-                <li>Digitized paper forms for school districts by implementing reusable <b>React</b> components</li>
-                <li>Designed and developed responsive gallery utilizing <b>Bootstrap</b> and <b>Material UI</b> design</li>
-                <li>Automated screenshot generation for each form with <b>Puppeteer</b> script</li>
-              </ul>
-            </div>
-          </div>
-          <div class="card">
-            <div class="row no-gutters">
-              <img class="card-img-top col-4" src="images/visa.jpg" alt="Visa company logo">
-              <h5 class="col-8"><br><strong>Visa</strong><br><br><span class="details">Software Engineer Intern<br>May 2020 - July 2020<br>Palo Alto, CA/Remote</span></h5>
-            </div>
-            <div class="card-body">
-              <ul class="card-text">
-                <li>Built a <a href="https://github.com/jexin/visa-merchant-offers" title="View Visa merchant offers project on GitHub">web platform</a> to advertise small merchant offers</li>
-                <li>Implemented Two-Way SSL authentication and data queries using Visa’s APIs</li>
-                <li>Exercised scrum methodology to complete an MVC application running on <b>Spring</b>, <b>React</b>, and <b>AWS</b></li>
-              </ul>
-            </div>
-          </div>
-          <div class="card">
-            <div class="row no-gutters">
-              <img class="card-img-top col-4" src="images/codepath.png" alt="Codepath logo">
-              <h5 class="col-8"><br><strong>Codepath</strong><br><br><span class="details">iOS Bootcamp<br>January 2020 - May 2020<br>La Jolla, CA</span></h5>
-            </div>
-            <div class="card-body">
-              <ul class="card-text">
-                <li>Completed <a href="https://github.com/jexin/Parstagram" title="View Instagram clone project">Instagram</a>, <a href="https://github.com/jexin/Twit" title="View Twitter clone project">Twitter</a>, and <a href="https://github.com/jexin/Flix" title="View Flixter clone project">Flixter</a> clones by implementing RESTful API clients using <b>Swift</b> and <b>Xcode</b></li>
-                <li>Utilized mobile app development principles such as view controller, auto layout, navigation, and networking through <b>Parse</b> servers</li>
-              </ul>
-            </div>
-          </div>
-          <div class="card">
-            <div class="row no-gutters">
-              <img class="card-img-top col-4" src="images/google.jpg" alt="Google company logo">
-              <h5 class="col-8"><br><strong>Google</strong><br><br><span class="details">Software Product Sprint<br>February 2020 - May 2020<br>Remote</span></h5>
-            </div>
-            <div class="card-body">
-              <ul class="card-text">
-                <li>Invited to participate in a half hackathon, half internship program</li>
-                <li>Built an online marketplace targeted towards college students powered by <b>Java</b> on <b>Google App Engine</b></li>
-                <li>Collaborated with Google engineers on industry's best practices including test driven development and iterative design</li>
-              </ul>
-            </div>
-          </div>
-          <div class="card">
-            <div class="row no-gutters">
-              <img class="card-img-top col-4" src="images/google.jpg" alt="Google company logo">
-              <h5 class="col-8"><br><strong>Google</strong><br><br><span class="details">Computer Science Summer Institute<br>July 2018 - August 2018<br>Sunnyvale, CA</span></h5>
-            </div>
-            <div class="card-body">
-              <ul class="card-text">
-                <li>Completed an intensive web app development program led by Google engineers</li>
-                <li>Created a roommate finder app through the experience of starter <b>HTML</b>, <b>CSS</b>, <b>Javascript</b>, <b>Python</b>, and <b>Google App Engine</b> projects</li>
-              </ul>
-            </div>
-          </div>
-          <div class="card">
-            <div class="row no-gutters">
-              <img class="card-img-top col-4" src="images/roll.jpg" alt="Adroll company logo">
-              <h5 class="col-8"><br><strong>Adroll</strong><br><br><span class="details">Information Technology Intern<br>June 2016 - August 2016<br>San Francisco, CA</span></h5>
-            </div>
-            <div class="card-body">
-              <ul class="card-text">
-                <li>Provided in-person and virtual tech support, as well as maintained clean and functioning meeting rooms daily</li>
-                <li>Designed a video conference guide using <b>Pages</b></li>
-                <li>Gained experience using <b>Slack</b>, <b>Okta</b>, <b>Lifesize</b>, and <b>Zendesk</b> systems</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div id="bg-3">
-      <h2>Projects</h2>
-      <div class="container">
-        <div class="container-x projects">
-          <div class="item">
-            <img src="images/thriftrents.png" alt="ThriftRents off-campus housing search website homepage">
-            <p class="infobox">
-              <span class="text">An off campus housing search website. <br>Built using <b>MongoDB</b>, <b>Express</b>, <b>React</b>, and <b>Node.js</b>.</span>
-            </p>
-          </div>
-          <div class="item">
-            <a href="https://19lmyers.github.io/cse110-w21-group14/" title="View Pomodoro timer application"><img src="images/pomo.png" alt="Pomodoro timer web application homepage">
-              <p class="infobox">
-                <span class="text">A pomodoro timer application. <br>Built using <b>HTML</b>, <b>CSS</b>, and <b>Javascript</b>.</span>
-              </p>
+
+    <main>
+      <section id="about">
+        <h2>About</h2>
+        <div class="about">
+          <p>👋 I'm Jenny!<br>software engineer at Affirm<br>building honest financial products that improve lives<br>San Francisco-based</p>
+          <div id="contact">
+            <a href="mailto:jennyxin28@gmail.com" aria-label="Email Jenny Xin">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h13v9h-13zM1.5 4L8 9l6.5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/jennyxin28" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.2h2.4v7.2H2.5zM3.7 2.4a1.4 1.4 0 110 2.8 1.4 1.4 0 010-2.8zM6.5 6.2h2.3v1c.4-.7 1.2-1.2 2.2-1.2 1.7 0 2.5 1.1 2.5 3.1v4.3h-2.4V9.5c0-1-.4-1.6-1.2-1.6s-1.1.5-1.1 1.4v4.1H6.5z"/></svg>
+            </a>
+            <a href="https://github.com/jexin" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
             </a>
           </div>
-          <div class="item">
-            <img src="images/ghosted.png" alt="Ghosted application tracking tool for internship and scholarship applications homepage">
-            <p class="infobox">
-              <span class="text">A web tool to keep track of submitted internship and scholarship applications. <br>Built using <b>MongoDB</b>, <b>Express</b>, <b>React</b>, and <b>Node.js</b>.</span>
-            </p>
-          </div>
         </div>
-      </div>
-    </div>
-    <div id="bg-4">
-      <h2>Skills</h2>
-      <div class="container text-blob text-center">
-        <ul id="skills">
-          <li>Python, Java, Javascript, SQL</li>
-          <li>AWS, Kubernetes, Buildkite, GitHub</li>
-          <br>
-          <li>Batch processing</li>
-          <li>Stream processing</li>
-          <br>
-          <li>Microservices architecture</li>
-          <li>Event-driven architecture</li>
-          <br>
-          <p>Open to learning more…</p>
-        </ul>
-      </div>
-    </div>
-    <script src="https://cdn.jsdelivr.net/gh/cferdinandi/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-    <script src="index.js"></script>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="arrows">
+          <button type="button" data-step="-1" aria-label="Show newer experience">←</button>
+          <button type="button" data-step="1" aria-label="Show older experience">→</button>
+        </div>
+        <div class="cards">
+          <article class="card" data-year="’22–present">
+            <header>
+              <img src="images/affirm.jpeg" width="377" height="366" alt="">
+              <div>
+                <h3>Affirm</h3>
+                <p>Software Engineer<br>May 2022 - Present<br>San Francisco, CA/Remote</p>
+              </div>
+            </header>
+            <ul>
+              <li>Keeping orders in order between "buy now" and "pay later"</li>
+            </ul>
+          </article>
+          <article class="card" data-year="’21">
+            <header>
+              <img src="images/affirm.jpeg" width="377" height="366" alt="">
+              <div>
+                <h3>Affirm</h3>
+                <p>Software Engineer Intern<br>September 2021 - December 2021<br>San Francisco, CA/Remote</p>
+              </div>
+            </header>
+            <ul>
+              <li>Automated the delivery of 1099-INT forms to savings account users</li>
+              <li>Worked with external bank partner to implement <b>Python</b> REST APIs and process webhook events</li>
+              <li>Redesigned the tax document workflow, including a new <b>batch job</b> for processing user communications</li>
+            </ul>
+          </article>
+          <article class="card">
+            <header>
+              <img src="images/asana.jpeg" width="882" height="876" alt="">
+              <div>
+                <h3>Asana</h3>
+                <p>Software Engineer Intern<br>June 2021 - September 2021<br>San Francisco, CA/Remote</p>
+              </div>
+            </header>
+            <ul>
+              <li>Launched the achievements widget to display a user's task statistics on the homepage</li>
+              <li>Implemented design color tokens using <b>TypeScript</b> with <b>React</b> to accommodate light and dark mode</li>
+              <li>Created and tested new server variables in <b>Scala</b></li>
+            </ul>
+          </article>
+          <article class="card" data-year="’20">
+            <header>
+              <img src="images/droplet.jpeg" width="200" height="200" alt="">
+              <div>
+                <h3>Droplet</h3>
+                <p>Software Development Intern<br>July 2020 - October 2020<br>Remote</p>
+              </div>
+            </header>
+            <ul>
+              <li>Digitized paper forms for school districts by implementing reusable <b>React</b> components</li>
+              <li>Designed and developed responsive gallery utilizing <b>Bootstrap</b> and <b>Material UI</b> design</li>
+              <li>Automated screenshot generation for each form with <b>Puppeteer</b> script</li>
+            </ul>
+          </article>
+          <article class="card">
+            <header>
+              <img src="images/visa.jpg" width="368" height="366" alt="">
+              <div>
+                <h3>Visa</h3>
+                <p>Software Engineer Intern<br>May 2020 - July 2020<br>Palo Alto, CA/Remote</p>
+              </div>
+            </header>
+            <ul>
+              <li>Built a <a href="https://github.com/jexin/visa-merchant-offers">web platform</a> to advertise small merchant offers</li>
+              <li>Implemented Two-Way SSL authentication and data queries using Visa’s APIs</li>
+              <li>Exercised scrum methodology to complete an MVC application running on <b>Spring</b>, <b>React</b>, and <b>AWS</b></li>
+            </ul>
+          </article>
+          <article class="card">
+            <header>
+              <img src="images/codepath.png" width="900" height="900" alt="">
+              <div>
+                <h3>Codepath</h3>
+                <p>iOS Bootcamp<br>January 2020 - May 2020<br>La Jolla, CA</p>
+              </div>
+            </header>
+            <ul>
+              <li>Completed <a href="https://github.com/jexin/Parstagram">Instagram</a>, <a href="https://github.com/jexin/Twit">Twitter</a>, and <a href="https://github.com/jexin/Flix">Flixter</a> clones by implementing RESTful API clients using <b>Swift</b> and <b>Xcode</b></li>
+              <li>Utilized mobile app development principles such as view controller, auto layout, navigation, and networking through <b>Parse</b> servers</li>
+            </ul>
+          </article>
+          <article class="card">
+            <header>
+              <img src="images/google.jpg" width="400" height="400" alt="">
+              <div>
+                <h3>Google</h3>
+                <p>Software Product Sprint<br>February 2020 - May 2020<br>Remote</p>
+              </div>
+            </header>
+            <ul>
+              <li>Invited to participate in a half hackathon, half internship program</li>
+              <li>Built an online marketplace targeted towards college students powered by <b>Java</b> on <b>Google App Engine</b></li>
+              <li>Collaborated with Google engineers on industry's best practices including test driven development and iterative design</li>
+            </ul>
+          </article>
+          <article class="card" data-year="’18">
+            <header>
+              <img src="images/google.jpg" width="400" height="400" alt="">
+              <div>
+                <h3>Google</h3>
+                <p>Computer Science Summer Institute<br>July 2018 - August 2018<br>Sunnyvale, CA</p>
+              </div>
+            </header>
+            <ul>
+              <li>Completed an intensive web app development program led by Google engineers</li>
+              <li>Created a roommate finder app through the experience of starter <b>HTML</b>, <b>CSS</b>, <b>JavaScript</b>, <b>Python</b>, and <b>Google App Engine</b> projects</li>
+            </ul>
+          </article>
+          <article class="card" data-year="’16">
+            <header>
+              <img src="images/adroll.jpg" width="225" height="225" alt="">
+              <div>
+                <h3>Adroll</h3>
+                <p>Information Technology Intern<br>June 2016 - August 2016<br>San Francisco, CA</p>
+              </div>
+            </header>
+            <ul>
+              <li>Provided in-person and virtual tech support, as well as maintained clean and functioning meeting rooms daily</li>
+              <li>Designed a video conference guide using <b>Pages</b></li>
+              <li>Gained experience using <b>Slack</b>, <b>Okta</b>, <b>Lifesize</b>, and <b>Zendesk</b> systems</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects">
+          <figure>
+            <a href="https://github.com/jexin/ThriftRents">
+              <img src="images/thriftrents.jpg" width="1320" height="671" loading="lazy" alt="ThriftRents homepage">
+            </a>
+            <figcaption>An off-campus <a href="https://github.com/jexin/ThriftRents">housing search</a> website. Built using <b>MongoDB</b>, <b>Express</b>, <b>React</b>, and <b>Node.js</b>.</figcaption>
+          </figure>
+          <figure>
+            <a href="https://19lmyers.github.io/cse110-w21-group14/">
+              <img src="images/pomo.jpg" width="1320" height="672" loading="lazy" alt="Pomodoro timer homepage">
+            </a>
+            <figcaption>A <a href="https://19lmyers.github.io/cse110-w21-group14/">pomodoro timer</a> application. Built using <b>HTML</b>, <b>CSS</b>, and <b>JavaScript</b>.</figcaption>
+          </figure>
+          <figure>
+            <a href="https://github.com/jexin/Ghosted">
+              <img src="images/ghosted.jpg" width="1000" height="519" loading="lazy" alt="Ghosted homepage">
+            </a>
+            <figcaption>An <a href="https://github.com/jexin/Ghosted">application tracker</a> for internship and scholarship submissions. Built using <b>MongoDB</b>, <b>Express</b>, <b>React</b>, and <b>Node.js</b>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <dt>Handles</dt>
+          <dd>Python, Java, JavaScript, SQL</dd>
+          <dt>Home court</dt>
+          <dd>AWS, Kubernetes, Buildkite, GitHub</dd>
+          <dt>Playbook</dt>
+          <dd>batch and stream processing, microservices, event-driven systems</dd>
+          <dt>Off the court</dt>
+          <dd>sports fanatic, pop culture connoisseur</dd>
+        </dl>
+      </section>
+    </main>
+    <button type="button" id="top" aria-label="Back to the game" hidden>
+      <img src="images/ball.png" width="256" height="256" alt="">
+    </button>
   </body>
 </html>
